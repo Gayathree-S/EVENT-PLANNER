@@ -1,0 +1,22 @@
+from django.urls import path
+
+from .views import CurrentUserView, CustomTokenObtainPairView, RegisterView
+
+
+urlpatterns = [
+    path(
+        "register/",
+        RegisterView.as_view(),
+        name="register",
+    ),
+    path(
+        "login/",
+        CustomTokenObtainPairView.as_view(),
+        name="token_obtain_pair",
+    ),
+    path(
+        "me/",
+        CurrentUserView.as_view(),
+        name="current-user",
+    ),
+]
